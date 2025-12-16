@@ -264,9 +264,10 @@ impl QdrantClient {
                 let mut resp = PointsOperationResponse {
                     result: None,
                     time: 0.0,
+                    usage: None,
                 };
                 for chunk in points.chunks(chunk_size) {
-                    let PointsOperationResponse { result, time } = points_api
+                    let PointsOperationResponse { result, time, .. } = points_api
                         .upsert(UpsertPoints {
                             collection_name: collection_name_ref.to_string(),
                             wait: Some(block),

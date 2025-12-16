@@ -16,6 +16,8 @@ pub struct SearchParamsBuilder {
     /// Using this option prevents slow searches in case of delayed index, but does not
     /// guarantee that all uploaded vectors will be included in search results
     pub(crate) indexed_only: Option<Option<bool>>,
+
+    pub(crate) experiment_params: Option<Option<ExperimentSearchParams>>,
 }
 
 impl SearchParamsBuilder {
@@ -47,6 +49,16 @@ impl SearchParamsBuilder {
         new.quantization = Option::Some(Option::Some(value.into()));
         new
     }
+
+    pub fn experiment_params<VALUE: core::convert::Into<ExperimentSearchParams>>(
+        self,
+        value: VALUE,
+    ) -> Self {
+        let mut new = self;
+        new.experiment_params = Option::Some(Option::Some(value.into()));
+        new
+    }
+
     ///
     /// If enabled, the engine will only perform search among indexed or small segments.
     /// Using this option prevents slow searches in case of delayed index, but does not
@@ -64,6 +76,7 @@ impl SearchParamsBuilder {
             exact: self.exact.unwrap_or_default(),
             quantization: self.quantization.unwrap_or_default(),
             indexed_only: self.indexed_only.unwrap_or_default(),
+            experiment_params: self.experiment_params.unwrap_or_default(),
         })
     }
     /// Create an empty builder, with all fields set to `None` or `PhantomData`.
@@ -73,6 +86,7 @@ impl SearchParamsBuilder {
             exact: core::default::Default::default(),
             quantization: core::default::Default::default(),
             indexed_only: core::default::Default::default(),
+            experiment_params: core::default::Default::default(),
         }
     }
 }

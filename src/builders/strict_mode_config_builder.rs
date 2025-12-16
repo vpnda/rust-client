@@ -131,6 +131,9 @@ impl StrictModeConfigBuilder {
                 .unwrap_or_default(),
             filter_max_conditions: self.filter_max_conditions.unwrap_or_default(),
             condition_max_size: self.condition_max_size.unwrap_or_default(),
+            multivector_config: None,
+            sparse_config: None,
+            max_points_count: None,
         })
     }
     /// Create an empty builder, with all fields set to `None` or `PhantomData`.

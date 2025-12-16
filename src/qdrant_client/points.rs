@@ -133,13 +133,14 @@ impl Qdrant {
             let mut resp = PointsOperationResponse {
                 result: None,
                 time: 0.0,
+                usage: None,
             };
 
             for chunk in points.clone().chunks(chunk_size) {
                 let mut chunked_request = request.clone();
                 chunked_request.points = chunk.to_vec();
 
-                let PointsOperationResponse { result, time } =
+                let PointsOperationResponse { result, time, .. } =
                     points_api.upsert(chunked_request).await?.into_inner();
 
                 resp.result = result;
